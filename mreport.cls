@@ -1,11 +1,11 @@
 % Template class created by Guilherme Monteiro de Oliveira <guilherme@monteiroliveira.com>
 % My common configs for my documents with report document class.
 % Usage:
-% \documentclass{custom-report}
+% \documentclass{mreport}
 
 \NeedsTeXFormat{LaTeX2e}
 
-\ProvidesClass{custom-report}[2026/05/23 monteiroliveira Custom Report class]
+\ProvidesClass{mreport}[2026/05/23 monteiroliveira Custom Report class]
 \LoadClass[a4paper, 12pt]{report}
 
 % {{{ CONSTANTS
