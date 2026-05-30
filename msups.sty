@@ -1,0 +1,42 @@
+% Support package created by Guilherme Monteiro de Oliveira <guilherme@monteiroliveira.com>
+% Common configuration shared by mreport and mbook classes.
+% Provides \docsetup{key=value,...} for user customization.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{msups}[2026/05/28 Package of monteiroliveira Support commands and things]
+
+\RequirePackage{etoolbox}
+\RequirePackage{keyval}
+
+% {{{ DEFAULT VALUES
+\newcommand{\thelanguage}{portuguese}
+\newcommand{\thegeometryops}{}
+\newcommand{\theimgdir}{./imgs/}
+
+% {{{ KEY-VALUE SETUP
+\define@key{ms}{language}{
+	\renewcommand{\thelanguage}{#1}
+}
+\define@key{ms}{geometry}{
+	\renewcommand{\thegeometryops}{#1}
+}
+\define@key{ms}{imgdir}{
+	\renewcommand{\theimgdir}{#1}
+}
+
+\newcommand{\docsetup}[1]{
+	\setkeys{ms}{#1}
+}
+
+% {{{ TITLE AND AUTHOR CONVENIENCE MACROS
+\let\ms@origtitle\title
+\renewcommand*{\title}[1]{
+	\ms@origtitle{#1}
+	\def\thetitle{#1}
+}
+
+\let\ms@origauthor\author
+\renewcommand*{\author}[1]{
+	\ms@origauthor{#1}
+	\def\theauthor{#1}
+}

@@ -8,39 +8,36 @@
 \ProvidesClass{mreport}[2026/05/23 monteiroliveira Custom Report class]
 \LoadClass[a4paper, 12pt]{report}
 
-% {{{ CONSTANTS
-\newcommand{\@language}{portuguese}
-\newcommand{\@geometry}{margin=1in}
-\newcommand{\@imgDir}{./imgs/}
+% {{{ CUSTOM PACKAGES
+\RequirePackage{msups}                                     % monteiroliveira Support Package
 
-\newcommand{\myLanguage}[1]{\renewcommand{\@language}{#1}}
-\newcommand{\myGeometry}[1]{\renewcommand{\@geometry}{#1}}
-\newcommand{\myImgDir}[1]{\renewcommand{\@imgDir}{#1}}
+\AtEndPreamble{
+	\RequirePackage[\thelanguage]{babel}                   % Document Language
+	\RequirePackage[\expandafter\thegeometryops]{geometry} % Document layout config ex: margins
+	\graphicspath{{\theimgdir}}
+}
 
 % {{{ PACKAGES
-\RequirePackage[utf8]{inputenc}        % Ensure UTF-8
-\RequirePackage[\@geometry]{geometry}  % Document layout config ex: margins
-\RequirePackage[\@language]{babel}     % Document Language
-\RequirePackage{amsmath}               % Math facilities
-\RequirePackage{amsfonts}              % Math fonts
-\RequirePackage{xcolor}                % Better color management
-\RequirePackage{fancyhdr}              % Styled Header and Footer
-\RequirePackage{fancyvrb}              % Styled Verbatim
-\RequirePackage[Sonny]{fncychap}       % Styled Chapters
-\RequirePackage{appendix}              % Add Appendix to the document
-\RequirePackage{todonotes}             % Better TODO notes
-\RequirePackage{soul}                  % Highlight text
-\RequirePackage{hyperref}              % Hyper links
-\RequirePackage{graphicx}              % Image management
-\RequirePackage{ifdraft}               % Conditional controller if DOC is draft
-\RequirePackage{lipsum}                % Lorem ipsum text template
-\RequirePackage{tcolorbox}             % Customizable dialog boxes
-\RequirePackage{biblatex}              % References
-\RequirePackage{titlesec}              % Title Section
+\RequirePackage[utf8]{inputenc}                            % Ensure UTF-8
+\RequirePackage{graphicx}                                  % Image management
+\RequirePackage{amsmath}                                   % Math facilities
+\RequirePackage{amsfonts}                                  % Math fonts
+\RequirePackage{xcolor}                                    % Better color management
+\RequirePackage{fancyhdr}                                  % Styled Header and Footer
+\RequirePackage{fancyvrb}                                  % Styled Verbatim
+\RequirePackage[Glenn]{fncychap}                           % Styled Chapters
+\RequirePackage{appendix}                                  % Add Appendix to the document
+\RequirePackage{todonotes}                                 % Better TODO notes
+\RequirePackage{soul}                                      % Highlight text
+\RequirePackage{hyperref}                                  % Hyper links
+\RequirePackage{ifdraft}                                   % Conditional controller if DOC is draft
+\RequirePackage{lipsum}                                    % Lorem ipsum text template
+\RequirePackage{tcolorbox}                                 % Customizable dialog boxes
+\RequirePackage{biblatex}                                  % References
+\RequirePackage{titlesec}                                  % Title Section
 
 % {{{ DOCUMENT CONFIG
 \hypersetup{colorlinks=false,pdfnewwindow=true}
-\graphicspath{{\@imgDir}}
 
 %% HEADER AND FOOTER
 %%% Using fancyhdr default config for now
