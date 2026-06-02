@@ -1,0 +1,15 @@
+My LaTeX Classes and Styles
+
+** Nothing fancy in here
+
+How to use:
+- Use this snippet in you bash config file:
+if [[ (-d REPO_LOCATION) && \
+          ! ("$TEXINPUTS" =~ "$HOME/REPO_LOCATION:") ]]; then
+    export TEXINPUTS=$HOME/repos/latextempl:$TEXINPUTS
+fi
+
+- Use in your document
+\documentclass{mbook}
+
+If the TEXINPUTS var is set, the pdflatex knows where the extra classes need to be searched.
